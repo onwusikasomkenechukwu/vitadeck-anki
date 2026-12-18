@@ -52,8 +52,10 @@ python exporter.py path/to/deck.apkg out/
 # ...review on the Vita, then:
 python importer.py out/deck.vitadeck "%APPDATA%/Anki2/<profile>/collection.anki2"
 ```
-> `importer.py` needs the `anki` package — run it with Anki's bundled venv
-> (`%LOCALAPPDATA%/AnkiProgramFiles/.venv/Scripts/python.exe`), and **close Anki first**.
+> `importer.py` needs the `anki` package, which isn't on PyPI for the newest Pythons. Make a
+> venv for it (`uv venv -p 3.12 .anki-venv` then `uv pip install -p .anki-venv anki==26.11`,
+> matching your Anki version), or use the old launcher's `%LOCALAPPDATA%/AnkiProgramFiles/.venv`
+> if you have one. **Close Anki first.**
 
 **Vita** (requires vitaSDK)
 ```bash
@@ -96,7 +98,7 @@ Content comes from two places:
   re-filings live in `nursing/source_fixes.json`; a fix that no longer matches stops the build.
 
 ```bash
-"%LOCALAPPDATA%/AnkiProgramFiles/.venv/Scripts/python.exe" nursing/build_teas7.py
+.anki-venv/Scripts/python.exe nursing/build_teas7.py   # any Python with the anki package
 # -> nursing/dist/ATI_TEAS_7.apkg, nursing/dist/sections/TEAS 7 - <Section>.apkg
 python exporter.py nursing/dist/ATI_TEAS_7.apkg out/   # optional: take it to the Vita
 ```

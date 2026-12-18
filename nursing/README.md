@@ -6,10 +6,12 @@ sub-areas).
 
 ## Build
 
-Run with Anki's bundled Python (the `anki` package isn't in the system Python):
+Run with any Python that has the `anki` package (it isn't in the system Python):
 
 ```
-%LOCALAPPDATA%\AnkiProgramFiles\.venv\Scripts\python.exe nursing\build_teas7.py
+uv venv -p 3.12 .anki-venv
+uv pip install -p .anki-venv anki==26.11
+.anki-venv\Scripts\python.exe nursing\build_teas7.py
 ```
 
 Output (gitignored):

@@ -4,18 +4,18 @@ DECK = "ATI TEAS 7::4 English & Language Usage::Vocabulary Acquisition"
 
 CARDS = [
     # ---------------- Writing process (E.3.1) ----------------
-    B("Stages of the writing process (in order)",
+    B("What are the stages of the writing process, in order?",
       "<b>Prewriting</b> (brainstorm, outline) → <b>drafting</b> → <b>revising</b> (content, organization, clarity) → <b>editing/proofreading</b> (grammar, spelling, punctuation) → <b>publishing</b>.",
       "Revising = big-picture changes; editing = sentence-level fixes.", "writing"),
     M("A student rearranges paragraphs and adds evidence to support the thesis. Which stage is this?", ["Prewriting", "Drafting", "Revising", "Editing"], 2, tags="writing"),
-    B("Thesis statement", "One or two sentences, usually at the end of the introduction, stating the main claim or argument of the whole essay.", tags="writing"),
-    B("Citing sources and plagiarism", "Credit any idea, quote or data that isn't your own (APA style is common in nursing). Presenting someone else's work as yours — even paraphrased without credit — is <b>plagiarism</b>.",
+    B("What is a thesis statement?", "One or two sentences, usually at the end of the introduction, stating the main claim or argument of the whole essay.", tags="writing"),
+    B("When must you cite a source, and what is plagiarism?", "Credit any idea, quote or data that isn't your own (APA style is common in nursing). Presenting someone else's work as yours — even paraphrased without credit — is <b>plagiarism</b>.",
       tags="writing"),
-    B("Quoting vs. paraphrasing vs. summarizing", "<b>Quote</b>: exact words in quotation marks.<br><b>Paraphrase</b>: a passage restated in your own words (about the same length).<br><b>Summary</b>: only the main points, much shorter. All three need a citation.",
+    B("What is the difference between quoting, paraphrasing, and summarizing?", "<b>Quote</b>: exact words in quotation marks.<br><b>Paraphrase</b>: a passage restated in your own words (about the same length).<br><b>Summary</b>: only the main points, much shorter. All three need a citation.",
       tags="writing"),
 
     # ---------------- Word parts (E.3.2) ----------------
-    B("Root, prefix and suffix", "<b>Root</b>: core meaning of a word.<br><b>Prefix</b>: added to the beginning, changes meaning (un-, pre-).<br><b>Suffix</b>: added to the end, often changes part of speech (-ness, -ly).",
+    B("What is the difference between a root, a prefix, and a suffix?", "<b>Root</b>: core meaning of a word.<br><b>Prefix</b>: added to the beginning, changes meaning (un-, pre-).<br><b>Suffix</b>: added to the end, often changes part of speech (-ness, -ly).",
       tags="wordparts"),
     C("Number prefixes: {{c1::uni-/mono-}} = one; {{c2::bi-/di-}} = two; {{c3::tri-}} = three; {{c4::poly-/multi-}} = many; {{c5::semi-/hemi-}} = half.", tags="wordparts prefixes"),
     C("Prefixes: {{c1::hyper-}} = over/excessive; {{c2::hypo-}} = under/below normal.", "Hyperglycemia = high blood sugar; hypoglycemia = low.", "wordparts prefixes"),
@@ -37,13 +37,13 @@ CARDS = [
     M("'Hepatomegaly' most likely means:", ["Liver pain", "Enlarged liver", "Liver inflammation", "Removal of the liver"], 1, tags="wordparts"),
     M("'Bradypnea' most likely means:", ["Fast breathing", "No breathing", "Slow breathing", "Painful breathing"], 2, "brady- (slow) + -pnea (breathing).", "wordparts"),
     M("The prefix in 'misdiagnose' means:", ["again", "wrongly", "before", "after"], 1, tags="wordparts"),
-    B("Using context clues: four common types",
+    B("What are four common types of context clues?",
       "<b>Definition</b> (the word is explained right there), <b>synonym/restatement</b> ('or', 'that is'), <b>antonym/contrast</b> ('but', 'unlike'), <b>example</b> ('such as').",
       tags="context"),
     M("'The patient was lethargic; unlike yesterday, she could barely keep her eyes open.' Lethargic means:", ["Agitated", "Sluggish and drowsy", "Confused", "Talkative"], 1, tags="context"),
     M("'The wound was superficial, affecting only the top layer of skin.' Superficial means:", ["Deep", "Infected", "Shallow", "Painful"], 2, tags="context"),
     M("'The nurse's terse reply — just two words — suggested she was busy.' Terse means:", ["Brief", "Rude", "Confused", "Detailed"], 0, tags="context"),
-    B("Synonym, antonym, homophone, homograph",
+    B("What is the difference between a synonym, an antonym, a homophone, and a homograph?",
       "<b>Synonym</b>: same meaning (big/large).<br><b>Antonym</b>: opposite (hot/cold).<br><b>Homophone</b>: sound alike, different spelling/meaning (to/too/two).<br><b>Homograph</b>: spelled alike, different meaning, sometimes different sound (lead the team / lead pipe).",
       tags="context"),
 ]

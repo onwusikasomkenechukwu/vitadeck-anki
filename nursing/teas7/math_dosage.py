@@ -4,7 +4,7 @@ DECK = "ATI TEAS 7::2 Math::Numbers & Algebra"
 
 # Medication-style proportion problems: a common real-world context on TEAS 7 math.
 CARDS = [
-    B("Dose formula (desired over have)", "Amount to give = (desired dose ÷ dose on hand) × quantity (tablet or mL).",
+    B("What is the dose formula (desired over have)?", "Amount to give = (desired dose ÷ dose on hand) × quantity (tablet or mL).",
       "Convert units first so the desired dose and the dose on hand match (e.g., g → mg).", "dosage ratio"),
     M("Ordered: 0.75 mg. Available: 0.25 mg tablets. How many tablets?", ["0.33", "2", "3", "4"], 2, "0.75 ÷ 0.25 = 3.", "dosage ratio"),
     M("Ordered: 1.5 g. Available: 500 mg tablets. How many tablets?", ["0.3", "3", "5", "30"], 1, "1.5 g = 1,500 mg; 1,500 ÷ 500 = 3.", "dosage ratio"),

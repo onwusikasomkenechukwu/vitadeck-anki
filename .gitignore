@@ -54,3 +54,6 @@ desktop.ini
 # ---- TEAS 7 nursing decks: build output + fixes to third-party source decks ----
 nursing/dist/
 nursing/source_fixes.json
+
+# local venv with the anki package
+.anki-venv/
