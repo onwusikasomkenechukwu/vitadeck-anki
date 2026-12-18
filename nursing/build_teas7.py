@@ -47,16 +47,23 @@ CSS = """
 .card { font-family: "Segoe UI", Arial, sans-serif; font-size: 22px;
         line-height: 1.45; color: #1b1b1b; background: #fbf7ee;
         text-align: left; max-width: 760px; margin: 0 auto; padding: 8px 14px; }
-.nightMode.card, .night_mode .card { color: #eee; background: #1e1e1e; }
 .front, .q { font-weight: 600; }
 .choices { margin-top: 14px; padding-left: 6px; }
 .back, .ans { font-weight: 600; color: #0b6b3a; }
-.nightMode .back, .nightMode .ans { color: #6fdc9c; }
+.prompt { font-size: 15px; font-weight: 600; color: #6b6b6b; text-transform: uppercase;
+          letter-spacing: .04em; margin-bottom: 6px; }
+.nightMode .prompt, .night_mode .prompt { color: #aaa; }
+/* Dark mode: .nightMode = Anki desktop / AnkiMobile, .night_mode = AnkiDroid
+   (and desktop 2.1.x); either may sit on the same element as .card. */
+.nightMode.card, .nightMode .card, .night_mode.card, .night_mode .card {
+        color: #eee; background: #1e1e1e; }
+.nightMode .back, .nightMode .ans, .night_mode .back, .night_mode .ans { color: #6fdc9c; }
 .extra { margin-top: 14px; font-size: 18px; color: #444;
          border-left: 4px solid #e8b400; padding-left: 10px; }
-.nightMode .extra { color: #bbb; }
+.nightMode .extra, .night_mode .extra { color: #bbb; }
 .cloze { font-weight: 700; color: #0067c5; }
-.nightMode .cloze { color: #5fb6ff; }
+.nightMode .cloze, .night_mode .cloze { color: #5fb6ff; }
+.nightMode hr#answer, .night_mode hr#answer { border-top-color: #eee; }
 img { max-width: 100%; height: auto; }
 hr#answer { border: 0; border-top: 2px solid #1b1b1b; margin: 14px 0; }
 """
@@ -86,9 +93,10 @@ NOTE_TYPES = {
     "basic_rev": dict(
         id=1734400000104, name="TEAS7 Basic (and reversed)", fields=["Front", "Back", "Extra"],
         cloze=False,
-        templates=[("Card 1", '<div class="front">{{Front}}</div>',
+        templates=[("Card 1", '<div class="prompt">Define:</div><div class="front">{{Front}}</div>',
                     '{{FrontSide}}<hr id="answer"><div class="back">{{Back}}</div>' + EXTRA),
-                   ("Card 2", '<div class="front">{{Back}}</div>',
+                   ("Card 2", '<div class="prompt">Which term matches this description?</div>'
+                              '<div class="front">{{Back}}</div>',
                     '{{FrontSide}}<hr id="answer"><div class="back">{{Front}}</div>' + EXTRA)],
     ),
 }

@@ -337,13 +337,14 @@ def _usable(kind: str, f: dict[str, str]) -> bool:
 
 def apply_review_fixes(kind: str, f: dict[str, str], fixes: list[dict], guid: str):
     """Apply reviewed corrections. Each fix is {field, find, replace},
-    {answer: 'C'} (MCQ key), {deck: name} (re-file) or {delete: reason}. Raises if a find string no
+    {answer: 'C'} (MCQ key), {deck: name} (re-file), {to_basic: true} (drop the
+    reverse card) or {delete: reason}. Raises if a find string no
     longer matches, so a stale fix can't silently do nothing."""
     n = 0
     for fx in fixes:
         if "delete" in fx:
             return None, n + 1
-        if "deck" in fx:                  # re-filing; handled by the caller
+        if "deck" in fx or "to_basic" in fx:   # handled by the caller
             n += 1
             continue
         if "answer" in fx:
@@ -440,6 +441,8 @@ def merge_sources(col: Collection, folder: Path, ntids: dict[str, int]) -> dict:
                 for fx in review[note.guid]:
                     if "deck" in fx:
                         target = fx["deck"]
+                    if fx.get("to_basic") and kind == "basic_rev":
+                        kind = "basic"        # a question, not a term: no reverse card
                 f, n = apply_review_fixes(kind, f, review[note.guid], note.guid)
                 stats["fixed:review"] += n
                 if f is None:

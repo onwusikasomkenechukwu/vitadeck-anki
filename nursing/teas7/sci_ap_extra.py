@@ -6,41 +6,41 @@ DECK = "ATI TEAS 7::3 Science::Anatomy & Physiology"
 # alternate formats: multiple select ("select all that apply") and ordered response.
 CARDS = [
     # ---------------- Immune ----------------
-    B("The five antibody (immunoglobulin) classes and their key roles",
+    B("What are the five antibody (immunoglobulin) classes and their key roles?",
       "<b>IgG</b>: most abundant; crosses the placenta; long-term immunity.<br><b>IgM</b>: first antibody made in a new infection (largest, pentamer).<br><b>IgA</b>: in secretions — saliva, tears, breast milk, mucus.<br><b>IgE</b>: allergies and parasites (triggers histamine release from mast cells).<br><b>IgD</b>: on B-cell surfaces (B-cell activation).",
       "Mnemonic: GAMED.", "immune"),
     M("Which antibody crosses the placenta to protect the fetus?", ["IgA", "IgE", "IgG", "IgM"], 2, tags="immune"),
     M("Which antibody is most associated with allergic reactions?", ["IgD", "IgE", "IgG", "IgM"], 1, tags="immune"),
-    B("Herd (community) immunity", "When enough of a population is immune (by vaccination or prior infection), spread is limited, which protects people who can't be vaccinated.", tags="immune"),
-    B("Histamine", "Released by mast cells and basophils during inflammation and allergy; dilates blood vessels and makes capillaries leakier (redness, swelling).", tags="immune"),
+    B("What is herd (community) immunity?", "When enough of a population is immune (by vaccination or prior infection), spread is limited, which protects people who can't be vaccinated.", tags="immune"),
+    B("What is histamine, and what does it do?", "Released by mast cells and basophils during inflammation and allergy; dilates blood vessels and makes capillaries leakier (redness, swelling).", tags="immune"),
 
     # ---------------- Integumentary ----------------
-    B("Classification of burns by depth",
+    B("How are burns classified by depth?",
       "<b>Superficial (1st degree)</b>: epidermis only; red, painful, no blisters (sunburn).<br><b>Partial-thickness (2nd degree)</b>: epidermis + part of dermis; blisters, very painful.<br><b>Full-thickness (3rd degree)</b>: through the dermis; white, brown or charred and leathery; little pain because nerve endings are destroyed.",
       tags="integumentary"),
-    B("Rule of nines (adult)", "Estimates burned body surface area: head 9%, each arm 9%, front of trunk 18%, back of trunk 18%, each leg 18%, perineum 1%.", tags="integumentary"),
+    B("What is the rule of nines (adult)?", "Estimates burned body surface area: head 9%, each arm 9%, front of trunk 18%, back of trunk 18%, each leg 18%, perineum 1%.", tags="integumentary"),
 
     # ---------------- Nervous ----------------
     C("Brain structures: the {{c1::hippocampus}} forms new memories; the {{c2::amygdala}} processes emotions such as fear; the {{c3::thalamus}} relays sensory signals to the cerebral cortex.",
       "The hippocampus and amygdala are part of the limbic system.", "nervous"),
-    B("Pons", "Part of the brainstem above the medulla; relays signals between the cerebrum and cerebellum and helps the medulla regulate breathing rhythm.", tags="nervous respiratory"),
-    B("Meninges (outer → inner)", "<b>Dura mater</b> → <b>arachnoid mater</b> → <b>pia mater</b>. Cerebrospinal fluid circulates in the subarachnoid space (between arachnoid and pia).",
+    B("Where is the pons, and what does it do?", "Part of the brainstem above the medulla; relays signals between the cerebrum and cerebellum and helps the medulla regulate breathing rhythm.", tags="nervous respiratory"),
+    B("What are the meninges, from outer to inner?", "<b>Dura mater</b> → <b>arachnoid mater</b> → <b>pia mater</b>. Cerebrospinal fluid circulates in the subarachnoid space (between arachnoid and pia).",
       "Mnemonic: DAP.", "nervous"),
 
     # ---------------- Cardiovascular / urinary ----------------
-    B("Layers of the heart wall (outer → inner)", "<b>Epicardium</b> (visceral pericardium) → <b>myocardium</b> (cardiac muscle) → <b>endocardium</b> (lines the chambers and valves).",
+    B("What are the layers of the heart wall, from outer to inner?", "<b>Epicardium</b> (visceral pericardium) → <b>myocardium</b> (cardiac muscle) → <b>endocardium</b> (lines the chambers and valves).",
       "The pericardial sac surrounds the whole heart.", "cardiovascular"),
-    B("Renin–angiotensin–aldosterone system (RAAS)",
+    B("How does the renin–angiotensin–aldosterone system (RAAS) raise blood pressure?",
       "Low blood pressure → kidneys release <b>renin</b> → angiotensinogen → angiotensin I → (ACE, in the lungs) → <b>angiotensin II</b>, which constricts vessels and triggers <b>aldosterone</b> → Na⁺ and water retained → blood pressure rises.",
       tags="urinary cardiovascular"),
-    B("Hemoglobin and oxygen transport", "About 98% of O₂ in blood is carried bound to hemoglobin (iron-containing protein) in red blood cells; each hemoglobin carries up to 4 O₂.",
+    B("How is oxygen transported in the blood?", "About 98% of O₂ in blood is carried bound to hemoglobin (iron-containing protein) in red blood cells; each hemoglobin carries up to 4 O₂.",
       "Most CO₂ travels as bicarbonate (HCO₃⁻) in plasma.", "cardiovascular respiratory"),
 
     # ---------------- Reproductive ----------------
-    B("Spermatogenesis vs. oogenesis",
+    B("What is the difference between spermatogenesis and oogenesis?",
       "<b>Spermatogenesis</b>: in the testes, continuous from puberty; each cell → <b>4 sperm</b>.<br><b>Oogenesis</b>: in the ovaries, starts before birth and pauses; each cell → <b>1 egg + polar bodies</b>.",
       tags="reproductive"),
-    B("Pituitary hormones that control the gonads", "<b>FSH</b> (follicle-stimulating hormone): follicle growth / sperm production.<br><b>LH</b> (luteinizing hormone): triggers ovulation / testosterone production.",
+    B("Which pituitary hormones control the gonads, and what do they do?", "<b>FSH</b> (follicle-stimulating hormone): follicle growth / sperm production.<br><b>LH</b> (luteinizing hormone): triggers ovulation / testosterone production.",
       tags="reproductive endocrine"),
 
     # ---------------- Multiple select practice ----------------

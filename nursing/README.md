@@ -22,6 +22,11 @@ Output (gitignored):
 The master deck also has a short `0 Test Overview` deck (format, timing,
 question counts from the official outline).
 
+Packages are exported in the legacy `.apkg` format (`collection.anki21`, schema 11),
+which every Anki 2.1+ release, AnkiDroid and AnkiMobile can import. Import was tested in
+Anki 2.1.35, 2.1.49, 2.1.66, 23.12, 24.11, 25.09, 26.5, 26.8, 26.9, 26.11 and the 26.12 beta. The card styling has dark-mode rules
+for both desktop (`.nightMode`) and AnkiDroid (`.night_mode`).
+
 Import with **Anki → File → Import**. All packages share note GUIDs, so you can
 import the master deck, any section decks, or a rebuilt version on top
 without creating duplicates; your review history is kept.
@@ -49,6 +54,11 @@ without creating duplicates; your review history is kept.
   `TEAS7::source::<deck>`, so in Anki you can filter or suspend a single
   source. Source decks are not committed. Use `--no-sources` to build only the
   original cards.
+
+Every science Basic card's front is a full question ("What is osmosis?"), not a bare
+term. Term ↔ definition cards (`TEAS7 Basic (and reversed)`) carry the prompt in the
+template: "Define:" on the term side, "Which term matches this description?" on the
+reverse.
 
 Each card's GUID comes from its first field (plus the choices, for MCQs).
 Editing a card's front gives it a new identity, so fix the back when you can.
