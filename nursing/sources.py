@@ -20,6 +20,7 @@ Routing, in priority order:
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -207,6 +208,15 @@ def split_cloze(text: str) -> tuple[str, bool]:
     return _DEL_RE.sub(lambda m: "{{c%d::" % next(counter), text), True
 
 
+def ship_guid(source_guid: str) -> str:
+    """GUID for a source note as we ship it. Our notes use different note types
+    (and edited text), so reusing the source GUID makes Anki skip them as
+    'conflicting' for anyone who already has that community deck. A derived,
+    stable GUID imports alongside it and still updates in place on rebuilds.
+    source_fixes.json stays keyed by the source GUID."""
+    return "t7s" + hashlib.sha1(("teas7:" + source_guid).encode("utf-8")).hexdigest()[:13]
+
+
 def tidy_tags(s: str) -> str:
     """Drop unmatched closing </b>/</i>/</u> (left when a bold question stem
     is split from its choices) and unclosed openers. Runs after review fixes so
@@ -378,6 +388,7 @@ def merge_sources(col: Collection, folder: Path, ntids: dict[str, int]) -> dict:
     sources = find_sources(folder)
     own = set(ntids.values())
     processed: set[str] = set()
+    guid_map: dict[str, str] = {}          # shipped GUID -> source GUID
 
     for apkg in sources:
         before = set(col.find_notes(""))
@@ -427,6 +438,8 @@ def merge_sources(col: Collection, folder: Path, ntids: dict[str, int]) -> dict:
                     c.did = did
                     col.update_card(c)
                 note.tags = tags
+                guid_map[ship_guid(note.guid)] = note.guid
+                note.guid = ship_guid(note.guid)
                 col.update_note(note)
                 per_target[target] += 1
                 stats["kept:image_occlusion"] += 1
@@ -466,7 +479,8 @@ def merge_sources(col: Collection, folder: Path, ntids: dict[str, int]) -> dict:
             new = col.new_note(col.models.get(ntids[kind]))
             for k, v in f.items():
                 new[k] = v
-            new.guid = guid
+            new.guid = ship_guid(guid)
+            guid_map[new.guid] = guid
             new.tags = tags
             col.add_note(new, col.decks.id(target))
             per_target[target] += 1
@@ -489,4 +503,8 @@ def merge_sources(col: Collection, folder: Path, ntids: dict[str, int]) -> dict:
                  if not (d.name.startswith(R) or d.name in ("ATI TEAS 7", "Default"))]
     if leftovers:
         raise SystemExit(f"cards left outside the TEAS tree in: {leftovers}")
-    return {"stats": stats, "per_target": per_target, "sources": [p.name for p in sources]}
+    left = [g for g in col.db.list("select guid from notes") if g in processed]
+    if left:
+        raise SystemExit(f"{len(left)} notes still carry a source GUID, e.g. {left[:3]}")
+    return {"stats": stats, "per_target": per_target, "sources": [p.name for p in sources],
+            "guid_map": guid_map}

@@ -155,7 +155,7 @@ def add_note_types(col: Collection) -> dict[str, int]:
     return {k: v["id"] for k, v in NOTE_TYPES.items()}
 
 
-def dump_notes(col: Collection, path: Path) -> int:
+def dump_notes(col: Collection, path: Path, guid_map: dict | None = None) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
     n = 0
     with path.open("w", encoding="utf-8") as fh:
@@ -163,7 +163,10 @@ def dump_notes(col: Collection, path: Path) -> int:
             note = col.get_note(nid)
             m = note.note_type()
             src = next((t.split("::")[-1] for t in note.tags if t.startswith("TEAS7::source::")), "original")
-            rec = {"guid": note.guid, "source": src, "type": m["name"],
+            # "guid" is the source GUID for community notes (what
+            # source_fixes.json is keyed by); "ship_guid" is what Anki sees.
+            rec = {"guid": (guid_map or {}).get(note.guid, note.guid), "ship_guid": note.guid,
+                   "source": src, "type": m["name"],
                    "deck": col.decks.name(note.cards()[0].did).replace(ROOT_DECK + "::", ""),
                    "fields": dict(zip([f["name"] for f in m["flds"]], note.fields))}
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
@@ -221,7 +224,7 @@ def main() -> int:
                 raise SystemExit(f"integrity check failed: {msg}")
             n_cards, n_notes = col.card_count(), col.note_count()
             if args.dump:
-                print(f"dumped {dump_notes(col, args.dump / 'notes.jsonl')} notes to {args.dump}")
+                print(f"dumped {dump_notes(col, args.dump / 'notes.jsonl', merged and merged.get("guid_map"))} notes to {args.dump}")
 
             opts = ExportAnkiPackageOptions(with_scheduling=False, with_deck_configs=False,
                                             with_media=True, legacy=True)

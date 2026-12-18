@@ -60,7 +60,13 @@ term. Term ↔ definition cards (`TEAS7 Basic (and reversed)`) carry the prompt 
 template: "Define:" on the term side, "Which term matches this description?" on the
 reverse.
 
-Each card's GUID comes from its first field (plus the choices, for MCQs).
+Community notes ship under their own stable GUID (`t7s…`, derived from the source note's
+GUID; see `ship_guid` in `sources.py`). If they kept the source GUID, anyone who already has
+that community deck would have them skipped as "conflicting" (same GUID, different note
+type), leaving the old unreviewed text in place. With their own GUIDs they import next to it.
+`source_fixes.json` and `--dump` output stay keyed by the source GUID.
+
+Each original card's GUID comes from its first field (plus the choices, for MCQs).
 Editing a card's front gives it a new identity, so fix the back when you can.
 
 Not affiliated with or endorsed by ATI.
