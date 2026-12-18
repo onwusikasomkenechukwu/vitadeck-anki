@@ -68,10 +68,48 @@ cd vita_app2 && cmake -S . -B build && cmake --build build
 3. (Optional) drop the BGM streams (`menu0/menu1/rev0/rev1.raw`, mono 48k s16) in
    `ux0:data/vitadeck/`.
 
+## Bundled deck project: ATI TEAS 7 (nursing school entrance)
+
+[`nursing/`](nursing/README.md) builds Anki decks for the **ATI TEAS 7**, the entrance exam
+many US nursing programs require. They're organized by the official content outline:
+
+- **Master deck** `ATI_TEAS_7.apkg`: a short test-overview deck (format, timing, question
+  counts), then Reading, Math, Science, and English & Language Usage, each with its official
+  sub-areas as subdecks.
+- **Four section decks** (`TEAS 7 - Reading.apkg`, etc.) for studying one section at a time.
+  They share GUIDs with the master deck, so importing both never creates duplicates.
+
+Content comes from two places:
+
+- **Original cards** (`nursing/teas7/*.py`, about 620). They cover every outline objective,
+  with extra weight on topics the community decks miss: reading passages, unit conversions
+  and dosage math, scientific reasoning, microbiology, grammar. They also include practice in
+  the TEAS 7 alternate formats (select-all-that-apply, ordered response).
+- **Community decks you supply.** Drop `.apkg` files into `nursing/` and the build merges
+  them into the same tree:
+  - text notes are converted to the TEAS7 note types (MCQs parsed into choices, HTML
+    cleaned, long clozes split into one card per blank);
+  - image-occlusion notes are kept as they are;
+  - duplicates across decks are dropped.
+
+  Every note is fact-checked before it ships. The reviewed corrections, deletions, and
+  re-filings live in `nursing/source_fixes.json`; a fix that no longer matches stops the build.
+
+```bash
+"%LOCALAPPDATA%/AnkiProgramFiles/.venv/Scripts/python.exe" nursing/build_teas7.py
+# -> nursing/dist/ATI_TEAS_7.apkg, nursing/dist/sections/TEAS 7 - <Section>.apkg
+python exporter.py nursing/dist/ATI_TEAS_7.apkg out/   # optional: take it to the Vita
+```
+
+The community decks, build output, and `source_fixes.json` (it quotes third-party text) are
+gitignored. Keep a backup of `source_fixes.json` alongside the source decks: without it, a
+rebuild brings back the unreviewed versions. Not affiliated with or endorsed by ATI.
+
 ## Assets not in this repo
 
 To keep the repo clean and avoid redistributing third-party content, the `.gitignore`
-excludes: `.apkg` decks and their exports, all audio (the background music and SFX are
+excludes: `.apkg` decks and their exports (including the TEAS 7 source decks, builds, and
+`nursing/source_fixes.json`), all audio (the background music and SFX are
 **user-supplied**), build artifacts, and crash dumps. The bundled **Space Grotesk** fonts are
 included under the SIL Open Font License.
 
@@ -83,6 +121,7 @@ included under the SIL Open Font License.
 | `FORMAT.md` | the frozen `.vitadeck` v1 spec |
 | `vita_app2/` | the Vita app — `main.cpp`, `font.h`, `draw.h`, `audio.h`, `CMakeLists.txt` |
 | `vita_app2/assets/fonts/` | Space Grotesk (OFL) |
+| `nursing/` | ATI TEAS 7 deck builder: `build_teas7.py`, `sources.py`, original cards in `teas7/` |
 | `PROJECT_RECAP.md` | full development history / architecture tour |
 
 ## Status
