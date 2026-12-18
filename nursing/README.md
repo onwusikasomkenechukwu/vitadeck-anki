@@ -1,0 +1,56 @@
+# ATI TEAS 7 decks
+
+Anki decks for the ATI TEAS 7 nursing entrance exam, organized by the official
+content outline (Reading, Math, Science, English & Language Usage, plus their
+sub-areas).
+
+## Build
+
+Run with Anki's bundled Python (the `anki` package isn't in the system Python):
+
+```
+%LOCALAPPDATA%\AnkiProgramFiles\.venv\Scripts\python.exe nursing\build_teas7.py
+```
+
+Output (gitignored):
+
+| File | What |
+|------|------|
+| `dist/ATI_TEAS_7.apkg` | master deck: every section |
+| `dist/sections/TEAS 7 - <Section>.apkg` | one deck per section (Reading, Math, Science, English and Language Usage), with its sub-areas as subdecks |
+
+The master deck also has a short `0 Test Overview` deck (format, timing,
+question counts from the official outline).
+
+Import with **Anki → File → Import**. All packages share note GUIDs, so you can
+import the master deck, any section decks, or a rebuilt version on top
+without creating duplicates; your review history is kept.
+
+## Content
+
+- `teas7/*.py`: original cards, one module per sub-area (plus `*_extra`, `math_dosage`, `eng_formats` for alternate-format practice) (`B` basic, `M`
+  multiple choice, `C` cloze; see `teas7/_cards.py`). They cover every
+  objective in the official TEAS 7 outline, with extra weight on gaps in the
+  source decks (Reading, Math conversions, Scientific Reasoning,
+  microbiology, chemistry reactions, grammar).
+- `sources.py`: any third-party `.apkg` dropped into `nursing/` gets merged at
+  build time and filed into the same tree, by its tags, its deck name, or a
+  keyword classifier. Text notes are converted to the same TEAS7 note types
+  as the original cards (MCQs parsed into choices, HTML cleaned, long
+  single-deletion clozes split into one card per blank); image-occlusion notes
+  keep their own note type and media. Cross-deck duplicates are dropped, and
+  known-broken cards are patched (`FIXES`).
+- `source_fixes.json` (gitignored: it quotes third-party text): reviewed
+  corrections to source notes, keyed by GUID. Each entry is a list of
+  `{field, find, replace}` edits (empty `find` replaces the field),
+  `{answer: "C"}`, `{deck: "<full deck name>"}` or `{delete: "<reason>"}`. A
+  `find` that no longer matches stops the build, so a stale fix can't silently
+  do nothing. Imported notes are tagged
+  `TEAS7::source::<deck>`, so in Anki you can filter or suspend a single
+  source. Source decks are not committed. Use `--no-sources` to build only the
+  original cards.
+
+Each card's GUID comes from its first field (plus the choices, for MCQs).
+Editing a card's front gives it a new identity, so fix the back when you can.
+
+Not affiliated with or endorsed by ATI.
